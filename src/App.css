@@ -1,0 +1,267 @@
+/* src/App.css */ 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap'); 
+
+:root { 
+  --primary: #37003c; 
+  --accent: #00ff85; /* Verde neón para el marcador */ 
+  --accent-pink: #531b3c; 
+  --bg: #050005; 
+  --text: #1f2937; 
+} 
+
+body { 
+  font-family: 'Poppins', sans-serif; 
+  background: radial-gradient(circle at top, #37003c 0%, #050005 100%); 
+  color: white; 
+  margin: 0; 
+  min-height: 100vh;
+} 
+
+.app-container { 
+  max-width: 1200px; 
+  margin: 0 auto; 
+  padding: 20px; 
+} 
+
+header { 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px 0; 
+} 
+
+.header-logo {
+  height: 70px;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 133, 0.3));
+}
+
+/* GRADIENTE DEL TÍTULO */
+header h1 { 
+  font-size: 2.8rem; 
+  font-weight: 700;
+  margin: 0; 
+  background: linear-gradient(to right, #00ff85, #00d1ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+} 
+
+/* --- GRID DE EQUIPOS --- */ 
+.teams-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+  gap: 25px; 
+} 
+
+.team-card { 
+  background: rgba(255, 255, 255, 0.05); /* Blanco muy transparente */
+  backdrop-filter: blur(10px); /* Efecto de vidrio esmerilado */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px; 
+  padding: 20px; 
+  text-align: center; 
+  color: white;
+  transition: all 0.3s ease;
+  cursor: pointer;
+} 
+
+.team-card:hover { 
+  transform: translateY(-8px); 
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent);
+}
+
+.card-logo { max-height: 100px; object-fit: contain; }
+
+/* --- DETALLES --- */ 
+.details-container { 
+  background: rgba(255, 255, 255, 0.05); 
+  border-radius: 20px; 
+  overflow: hidden; 
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+} 
+
+.hero-banner { 
+  height: 300px; 
+  background-size: cover; 
+  background-position: center; 
+  position: relative; 
+} 
+
+.hero-overlay { 
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); 
+  width: 100%; height: 100%; 
+  display: flex; align-items: flex-end; 
+  padding: 30px; box-sizing: border-box; 
+}
+
+/* --- PARTIDOS BIEN CUADRADOS --- */
+.matches-list { display: flex; flex-direction: column; gap: 10px; }
+
+.match-card { 
+  display: grid;
+  grid-template-columns: 100px 1fr 100px 1fr; 
+  align-items: center; 
+  padding: 15px 20px; 
+  background: rgba(255, 255, 255, 0.08); 
+  border-radius: 10px; 
+  border-left: 5px solid var(--accent); 
+} 
+
+.match-score { 
+  font-weight: 700; color: var(--primary); 
+  background: var(--accent); padding: 5px 10px; 
+  border-radius: 5px; text-align: center; margin: 0 15px;
+} 
+
+.team-name-row { font-weight: 500; color: white; }
+.text-right { text-align: right; }
+.text-left { text-align: left; }
+.match-date { color: #ccc; font-size: 0.85rem; }
+
+.back-btn { 
+  background: var(--accent-pink); color: white; 
+  border: none; padding: 10px 20px; border-radius: 8px; 
+  cursor: pointer; font-weight: 600; margin-bottom: 20px; 
+}
+
+/* Posicionamiento del botón de volver */
+.back-btn-container { 
+  position: absolute; 
+  top: 20px; 
+  left: 20px; 
+  z-index: 10; 
+}
+
+/* MOVER EL LOGO Y TEXTO PARA QUE NO CHOQUEN */
+.team-intro { 
+  display: flex; 
+  align-items: center; 
+  gap: 25px; 
+  color: white; 
+  /* Empujamos todo a la derecha para dejar espacio al botón */
+  margin-left: 0px; 
+  margin-bottom: 0px;
+}
+
+/* Aseguramos que el overlay tenga espacio suficiente arriba */
+.hero-overlay { 
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); 
+  height: 100%; 
+  display: flex; 
+  align-items: flex-end; 
+  padding: 30px; 
+  box-sizing: border-box;
+}
+
+.team-card {
+  position: relative; /* Necesario para las capas */
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  overflow: hidden; /* Para que la foto no se salga de las esquinas */
+  transition: all 0.4s ease;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* La foto del estadio que está "detrás" */
+.card-stadium-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0; /* Invisible al inicio */
+  transition: opacity 0.4s ease, transform 0.6s ease;
+  z-index: 1;
+}
+
+/* El contenido (logo, nombre, año) */
+.card-content {
+  position: relative;
+  z-index: 2; /* Por encima de la foto */
+  transition: transform 0.4s ease;
+}
+
+/* EFECTO HOVER */
+.team-card:hover .card-stadium-hover {
+  opacity: 1; /* Aparece la foto */
+  transform: scale(1.1); /* Ligero zoom */
+}
+
+.team-card:hover .card-content {
+  transform: translateY(-5px);
+}
+
+/* Estilo para la info extra (Año de fundación) */
+.team-info-extra {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.formed-year span {
+  color: var(--accent); /* Tu verde neón */
+  font-weight: bold;
+}
+
+.stadium-label {
+  font-size: 0.75rem;
+  color: #ccc;
+  margin-top: 5px;
+}
+
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+  gap: 15px;
+}
+
+/* El círculo animado */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 255, 255, 0.1);
+  border-top: 5px solid var(--accent); /* Tu verde neón */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Animación de rotación */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loader-text {
+  color: white;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.section-title { 
+  color: var(--accent); 
+  margin-bottom: 25px; 
+  border-bottom: 1px solid rgba(255,255,255,0.1); 
+  padding-bottom: 10px;
+  
+  /* ESTO ES EL INDENT */
+  padding-left: 20px; 
+  
+  /* Opcional: un poco de espacio arriba para que no se pegue al banner */
+  margin-top: 10px; 
+  
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
